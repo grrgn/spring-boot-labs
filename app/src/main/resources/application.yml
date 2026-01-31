@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: SpringBootWebSecurity
+  datasource:
+    url: jdbc:postgresql://db:5432/app
+    username: app
+    password: app
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  main:
+    allow-circular-references: true
