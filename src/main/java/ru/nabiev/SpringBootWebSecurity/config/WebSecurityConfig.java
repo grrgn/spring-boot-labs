@@ -26,6 +26,7 @@ public class WebSecurityConfig {
                                 .requestMatchers("/users").hasRole("ADMIN")
                                 .requestMatchers("/admin/**").hasRole("ADMIN")
                                 .requestMatchers("/parts/list", "/details/list").hasAnyRole("READ_ONLY", "USER", "ADMIN")
+                                .requestMatchers("/calc").hasAnyRole("READ_ONLY", "USER", "ADMIN")
                                 .requestMatchers("/parts/add", "/parts/save", "/parts/edit", "/parts/delete",
                                         "/details/add", "/details/save", "/details/edit", "/details/delete")
                                 .hasAnyRole("USER", "ADMIN")

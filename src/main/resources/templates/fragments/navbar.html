@@ -22,6 +22,9 @@
                 <li class="nav-item" sec:authorize="isAuthenticated()">
                     <a class="nav-link active" aria-current="page" th:href="@{/details/list}">Details</a>
                 </li>
+                <li class="nav-item" sec:authorize="isAuthenticated()">
+                    <a class="nav-link active" aria-current="page" th:href="@{/calc}">Calculator</a>
+                </li>
                 <li class="nav-item" sec:authorize="hasRole('ADMIN')">
                     <a class="nav-link active" aria-current="page" th:href="@{/users}">Users</a>
                 </li>
