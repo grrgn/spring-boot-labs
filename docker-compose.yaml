@@ -19,7 +19,6 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      # BuildKit ускорит сборку
       args:
         - BUILDKIT_INLINE_CACHE=1
     environment:
