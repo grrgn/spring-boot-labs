@@ -8,40 +8,28 @@
           crossorigin="anonymous">
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" th:href="@{/index}">Parts Management System</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
-                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" th:href="@{/login}">Login</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" th:href="@{/register}">Register</a>
-                </li>
-            </ul>
-        </div>
-    </div>
-</nav>
+<div th:replace="fragments/navbar :: navbar"></div>
 <div class="container">
     <hr/>
     <h3>Add New Part</h3>
     <hr/>
-    <form th:action="@{/savePart}" th:object="${part}" method="POST">
-        <input type="text" th:field="*{name}" class="form-control col-4 mb-4" placeholder="Enter Name"/>
-        <input type="text" th:field="*{article}" class="form-control col-4 mb-4" placeholder="Enter Article"/>
-        <input type="text" th:field="*{brand}" class="form-control col-4 mb-4" placeholder="Enter brand"/>
-        <input type="text" th:field="*{model}" class="form-control col-4 mb-4" placeholder="Enter model"/>
-        <input type="text" th:field="*{price}" class="form-control col-4 mb-4" placeholder="Enter price"/>
+    <form th:action="@{/parts/save}" th:object="${part}" method="POST">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+        <input type="text" th:field="*{name}" class="form-control col-4 mb-2" placeholder="Enter Name"/>
+        <p th:errors="*{name}" class="text-danger" th:if="${#fields.hasErrors('name')}"></p>
+        <input type="text" th:field="*{article}" class="form-control col-4 mb-2" placeholder="Enter Article"/>
+        <p th:errors="*{article}" class="text-danger" th:if="${#fields.hasErrors('article')}"></p>
+        <input type="text" th:field="*{brand}" class="form-control col-4 mb-2" placeholder="Enter brand"/>
+        <p th:errors="*{brand}" class="text-danger" th:if="${#fields.hasErrors('brand')}"></p>
+        <input type="text" th:field="*{model}" class="form-control col-4 mb-2" placeholder="Enter model"/>
+        <p th:errors="*{model}" class="text-danger" th:if="${#fields.hasErrors('model')}"></p>
+        <input type="number" th:field="*{price}" class="form-control col-4 mb-2" placeholder="Enter price"/>
+        <p th:errors="*{price}" class="text-danger" th:if="${#fields.hasErrors('price')}"></p>
         <button type="submit" class="btn btn-primary col-2">Save</button>
         <input type="hidden" th:field="*{id}"/>
     </form>
     <hr/>
-    <a th:href="@{/list}">Back to list</a>
+    <a th:href="@{/parts/list}">Back to list</a>
 </div>
 </body>
 </html>
