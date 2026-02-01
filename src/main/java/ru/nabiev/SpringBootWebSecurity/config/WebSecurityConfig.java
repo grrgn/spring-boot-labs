@@ -20,23 +20,29 @@ public class WebSecurityConfig {
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
-        http.csrf(csrf -> csrf.disable())
-                .authorizeHttpRequests(
+        http.authorizeHttpRequests(
                         auth -> auth
-                                .requestMatchers("/register/**").permitAll()
-                                .requestMatchers("/index").permitAll()
+                                .requestMatchers("/", "/index", "/about", "/register/**", "/login").permitAll()
                                 .requestMatchers("/users").hasRole("ADMIN")
-                                .anyRequest().permitAll()
+                                .requestMatchers("/admin/**").hasRole("ADMIN")
+                                .requestMatchers("/parts/list", "/details/list").hasAnyRole("READ_ONLY", "USER", "ADMIN")
+                                .requestMatchers("/parts/add", "/parts/save", "/parts/edit", "/parts/delete",
+                                        "/details/add", "/details/save", "/details/edit", "/details/delete")
+                                .hasAnyRole("USER", "ADMIN")
+                                .anyRequest().authenticated()
                 ).formLogin(
                         form -> form
                                 .loginPage("/login")
                                 .loginProcessingUrl("/login")
-                                .defaultSuccessUrl("/users")
+                                .defaultSuccessUrl("/parts/list")
                                 .permitAll()
                 ).logout(
                         logout -> logout
                                 .logoutRequestMatcher(new AntPathRequestMatcher("/logout"))
                                 .permitAll()
+                ).exceptionHandling(
+                        exceptions -> exceptions
+                                .accessDeniedPage("/access-denied")
                 );
         return http.build();
     }

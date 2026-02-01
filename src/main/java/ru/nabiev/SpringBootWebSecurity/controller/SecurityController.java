@@ -24,7 +24,7 @@ public class SecurityController {
 
     @GetMapping("/index")
     public String home() {
-        return "home";
+        return "index";
     }
 
     @GetMapping("/login")
@@ -34,6 +34,11 @@ public class SecurityController {
 
     @GetMapping("/about")
     public String about() {return "about";}
+
+    @GetMapping("/access-denied")
+    public String accessDenied() {
+        return "access-denied";
+    }
 
     @GetMapping("/register")
     public String showRegistrationForm(Model model) {
@@ -64,8 +69,9 @@ public class SecurityController {
 
     @GetMapping("/users")
     public String users(Model model) {
-        List<UserDto> users = userService.findAllUsers();
+        List<User> users = userService.findAllEntities();
         model.addAttribute("users", users);
+        model.addAttribute("roleOptions", List.of("ROLE_READ_ONLY", "ROLE_USER", "ROLE_ADMIN"));
         return "users";
     }
 }

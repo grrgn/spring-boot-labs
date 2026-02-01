@@ -10,6 +10,7 @@ import ru.nabiev.SpringBootWebSecurity.repository.RoleRepository;
 import ru.nabiev.SpringBootWebSecurity.repository.UserRepository;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -30,14 +31,12 @@ public class UserServiceImpl implements UserService {
     @Override
     public void saveUser(UserDto userDto) {
         User user = new User();
-        user.setName(userDto.getFirstName() + " " + userDto.getLastName());
+        user.setFirstName(userDto.getFirstName());
+        user.setLastName(userDto.getLastName());
         user.setEmail(userDto.getEmail());
         user.setPassword(passwordEncoder.encode(userDto.getPassword()));
 
-        Role role = roleRepository.findByName("ROLE_ADMIN");
-        if (role == null) {
-            role = checkRoleExist();
-        }
+        Role role = getOrCreateRole("ROLE_READ_ONLY");
         user.setRoles(Arrays.asList(role));
         userRepository.save(user);
     }
@@ -55,18 +54,45 @@ public class UserServiceImpl implements UserService {
                 .collect(Collectors.toList());
     }
 
+    @Override
+    public List<User> findAllEntities() {
+        return userRepository.findAll();
+    }
+
+    @Override
+    public void updateUserRoles(Long userId, List<String> roleNames) {
+        User user = userRepository.findById(userId).orElse(null);
+        if (user == null) {
+            return;
+        }
+        if (roleNames == null || roleNames.isEmpty()) {
+            user.setRoles(Collections.emptyList());
+            userRepository.save(user);
+            return;
+        }
+        List<Role> roles = roleNames.stream()
+                .map(this::getOrCreateRole)
+                .collect(Collectors.toList());
+        user.setRoles(roles);
+        userRepository.save(user);
+    }
+
     private UserDto mapToUserDto(User user) {
         UserDto userDto = new UserDto();
-        String[] str = user.getName().split(" ");
-        userDto.setFirstName(str[0]);
-        userDto.setLastName(str[1]);
+        userDto.setId(user.getId());
+        userDto.setFirstName(user.getFirstName());
+        userDto.setLastName(user.getLastName());
         userDto.setEmail(user.getEmail());
         return userDto;
     }
 
-    private Role checkRoleExist() {
+    private Role getOrCreateRole(String roleName) {
+        Role existingRole = roleRepository.findByName(roleName);
+        if (existingRole != null) {
+            return existingRole;
+        }
         Role role = new Role();
-        role.setName("ROLE_ADMIN");
+        role.setName(roleName);
         return roleRepository.save(role);
     }
 

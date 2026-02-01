@@ -5,4 +5,5 @@ import ru.nabiev.SpringBootWebSecurity.entity.Part;
 
 public interface PartRepository extends JpaRepository<Part, Long> {
 
+    java.util.List<Part> findByOwnerEmail(String email);
 }

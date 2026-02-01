@@ -11,5 +11,10 @@ spring:
     hibernate:
       ddl-auto: update
     show-sql: true
-  main:
-    allow-circular-references: true
+
+app:
+  admin:
+    email: admin@example.com
+    password: admin123
+    first-name: Admin
+    last-name: User

@@ -12,4 +12,8 @@ public interface UserService {
     User findUserByEmail(String email);
 
     List<UserDto> findAllUsers();
+
+    void updateUserRoles(Long userId, List<String> roleNames);
+
+    List<User> findAllEntities();
 }
